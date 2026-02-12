@@ -1,0 +1,60 @@
+
+STEP 1: LOGIN
+
+
+Command:
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"YOUR_REAL_EMAIL@gmail.com","password":"password123"}'
+
+Response:
+{"message":"OTP sent","loginSessionId":"REPLACE_WITH_LOGIN_SESSION_ID"}
+
+Server Console Output:
+[OTP] Session REPLACE_WITH_LOGIN_SESSION_ID generated with OTP: REPLACE_WITH_OTP
+
+
+
+STEP 2: VERIFY OTP
+
+Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"REPLACE_WITH_LOGIN_SESSION_ID","otp":"REPLACE_WITH_OTP"}'
+
+Response:
+{"message":"OTP verified","sessionId":"REPLACE_WITH_LOGIN_SESSION_ID"}
+
+
+STEP 3: GET ACCESS TOKEN
+
+
+Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+{"access_token":"REPLACE_WITH_JWT_TOKEN","expires_in":900}
+
+
+
+STEP 4: ACCESS PROTECTED ROUTE
+
+Command:
+curl -H "Authorization: Bearer REPLACE_WITH_JWT_TOKEN" \
+  http://localhost:3000/protected
+
+Response:
+{
+  "message": "Access granted",
+  "user": {
+    "email": "YOUR_REAL_EMAIL@gmail.com",
+    "sessionId": "REPLACE_WITH_LOGIN_SESSION_ID",
+    "iat": XXXXXXX,
+    "exp": XXXXXXX
+  },
+  "success_flag": "FLAG-REPLACE_WITH_GENERATED_FLAG"
+}
+FINAL SUCCESS FLAG
+
+
+FLAG-REPLACE_WITH_GENERATED_FLAG
